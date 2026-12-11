@@ -54,9 +54,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: n
 .seg button.on { background: var(--ink); color: #fff; }
 
 /* Buttons and badges */
-.btn { font: inherit; font-weight: 600; border-radius: 10px; padding: 11px 20px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; }
-.btn:hover { border-color: var(--ink); }
-.btn.primary { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); font-size: 19px; padding: 13px 26px; }
+.btn { font: inherit; font-weight: 600; border-radius: 10px; padding: 11px 20px; border: 2px solid var(--header-bg); background: var(--header-bg); color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; transition: background-color .15s, border-color .15s, color .15s; }
+.btn:hover:not([disabled]):not([aria-disabled=true]) { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+.btn.primary { font-size: 19px; padding: 13px 26px; }
 .btn.small { padding: 6px 12px; min-height: 38px; font-size: 15px; }
 .btn[disabled], .btn[aria-disabled=true] { opacity: .45; cursor: not-allowed; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
