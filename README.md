@@ -1,6 +1,6 @@
 # SCLP County Organizer
 
-**Live:** https://drugsforrobots.github.io/sclp-county-organizer/
+**Live:** https://sc-liberty-net.github.io/sclp-county-organizer/
 
 A free web page that walks anyone organizing or reorganizing a South Carolina Libertarian
 Party county through the convention, following the 2026 SCLP Rules:
