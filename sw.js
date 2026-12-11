@@ -1,12 +1,13 @@
 // Keeps the organizer working with no Wi-Fi once it has been opened.
 // Bump CACHE on every release so devices pick up the new files.
-const CACHE = 'sclp-organizer-v1';
+const CACHE = 'sclp-organizer-v2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css', 'css/print.css',
   'js/app.js', 'js/dom.js', 'js/rules.js', 'js/store.js', 'js/links.js', 'js/minutes.js',
   'js/data/counties.js', 'js/views/before.js', 'js/views/convention.js', 'js/views/after.js',
   'assets/sclp-logo-darkbg.png', 'assets/icon-192.png', 'assets/icon-512.png',
+  'favicon.ico', 'assets/favicon-32.png', 'assets/apple-touch-icon.png',
 ];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
