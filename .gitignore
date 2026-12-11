@@ -1,0 +1,9 @@
+node_modules/
+.claude/
+.superpowers/
+
+# Design notes and mockups stay on this computer, not in the public repo
+docs/design.md
+docs/superpowers/
+mockups/
+.impeccable/

@@ -1,0 +1,13 @@
+/* Print: just the minutes and the copy panels, navy on white. */
+@page { margin: 16mm; }
+body { background: #fff; color: #00263E; font-size: 11pt; }
+.top, .tabs, .rail, .foot, .btn, button, .actions, textarea, input, select, .row, .badge { display: none !important; }
+.page, .wrap { margin: 0; padding: 0; max-width: none; display: block; }
+.panel, main.step { border: 0; padding: 0; margin: 0 0 14pt; }
+.copy { break-inside: avoid; border-color: #55678B; }
+.copy h3 { background: none; border-bottom: 1px solid #55678B; }
+.copy dl { grid-template-columns: 45% 1fr; }
+.copy dd.btncell { display: none; }
+.print-only { display: block !important; white-space: pre-wrap; line-height: 1.5; }
+.minutes-panel { break-before: page; }
+a { color: #00263E; text-decoration: none; }
