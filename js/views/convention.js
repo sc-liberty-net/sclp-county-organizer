@@ -28,9 +28,9 @@ function callToOrder(state, api) {
     say(`The ${s.county || '____'} County Libertarian Party ${kind} Convention will now come to order.`),
     s.kind === 'reorg' ? note('In a reorganization, the current County Chair calls the convention to order, or the Vice Chair if the Chair is absent (Rule 5.3(a)).') : note('In a new county, the organizer calls the convention to order.'),
     h('div', { class: 'grid' },
-      field('Called to order by', c.calledBy || defaultCaller, v => api.update(st => { st.conv.calledBy = v; }), { k: 'calledBy' }),
+      field('Called To Order By', c.calledBy || defaultCaller, v => api.update(st => { st.conv.calledBy = v; }), { k: 'calledBy' }),
       field('Time', c.calledToOrderAt, v => api.update(st => { st.conv.calledToOrderAt = v; }), { type: 'time', k: 'calledAt' })),
-    h('div', { class: 'row' }, button('Call to order now', () => api.update(st => {
+    h('div', { class: 'row' }, button('Call To Order Now', () => api.update(st => {
       st.conv.calledToOrderAt = nowHHMM();
       if (!st.conv.calledBy) st.conv.calledBy = defaultCaller;
     }), 'primary')),
@@ -44,21 +44,21 @@ function signIn(state, api) {
     note('Everyone may attend. Only registered voters who are party members can vote; the credentials committee checks that next. Keep adding late arrivals here at any point in the night.'),
     state.attendees.map((a, i) => h('div', { class: 'person' },
       h('div', { class: 'row', style: 'justify-content:space-between' },
-        h('b', {}, `${i + 1}. ${a.name || 'New attendee'}`),
+        h('b', {}, `${i + 1}. ${a.name || 'New Attendee'}`),
         button('Remove', () => {
           const roles = rolesOf(state, a.id);
           if (roles.length) { alert(`${a.name || 'This attendee'} can't be removed: they have ${roles.join(', ')}. Change those first if this is a duplicate sign-in.`); return; }
           if (confirm(`Remove ${a.name || 'this attendee'}?`)) api.update(st => { removeAttendee(st, a.id); });
         }, 'small')),
       h('div', { class: 'grid' },
-        field('Full name', a.name, v => setA(a.id, x => { x.name = v; }), { k: `${a.id}-name`, autocomplete: 'off' }),
-        field('Voter registration no.', a.voterReg, v => setA(a.id, x => { x.voterReg = v; }), { k: `${a.id}-reg`, inputmode: 'numeric' }),
+        field('Full Name', a.name, v => setA(a.id, x => { x.name = v; }), { k: `${a.id}-name`, autocomplete: 'off' }),
+        field('Voter Registration No.', a.voterReg, v => setA(a.id, x => { x.voterReg = v; }), { k: `${a.id}-reg`, inputmode: 'numeric' }),
         field('Address', a.address, v => setA(a.id, x => { x.address = v; }), { k: `${a.id}-addr`, wide: true }),
         field('Email', a.email, v => setA(a.id, x => { x.email = v; }), { type: 'email', k: `${a.id}-email` }),
         field('Phone', a.phone, v => setA(a.id, x => { x.phone = v; }), { type: 'tel', k: `${a.id}-phone` }),
         h('div', { class: 'field' }, h('span', { class: 'hint', text: ' ' }),
-          checkbox('Text messages OK', a.textOk, v => setA(a.id, x => { x.textOk = v; }), { k: `${a.id}-text` }))))),
-    h('div', { class: 'row' }, button('+ Add attendee', () => {
+          checkbox('Text Messages OK', a.textOk, v => setA(a.id, x => { x.textOk = v; }), { k: `${a.id}-text` }))))),
+    h('div', { class: 'row' }, button('+ Add Attendee', () => {
       const id = newId();
       api.update(st => st.attendees.push({ id, name: '', address: '', email: '', phone: '', textOk: false, voterReg: '', registered: false, member: false, joinedTonight: false, arrivedAt: nowHHMM() }));
       api.afterRender(() => {
@@ -76,14 +76,14 @@ function tempOfficers(state, api) {
     say('We need a temporary president to run this meeting, a temporary secretary to take the minutes, and a credentials committee to check who may vote. Are there nominations for temporary president?'),
     note('Everyone present votes on these by a show of hands; record who was chosen.'),
     h('div', { class: 'grid' },
-      personSelect('Temporary president', t.president, people, v => api.update(st => { st.conv.temp.president = v; }), { k: 'tpres' }),
-      personSelect('Temporary secretary', t.secretary, people, v => api.update(st => { st.conv.temp.secretary = v; }), { k: 'tsec' })),
-    h('h3', { text: 'Credentials committee' }),
+      personSelect('Temporary President', t.president, people, v => api.update(st => { st.conv.temp.president = v; }), { k: 'tpres' }),
+      personSelect('Temporary Secretary', t.secretary, people, v => api.update(st => { st.conv.temp.secretary = v; }), { k: 'tsec' })),
+    h('h3', { text: 'Credentials Committee' }),
     note('It can simply be the temporary president and secretary.'),
-    h('div', { class: 'row' }, button('Use the president and secretary', () => api.update(st => {
+    h('div', { class: 'row' }, button('Use The President & Secretary', () => api.update(st => {
       st.conv.temp.credentials = [st.conv.temp.president, st.conv.temp.secretary].filter(Boolean);
     }), 'small', { disabled: !(t.president || t.secretary) })),
-    h('div', { class: 'grid' }, people.map(p => checkbox(p.name || '(no name yet)', t.credentials.includes(p.id), on => api.update(st => {
+    h('div', { class: 'grid' }, people.map(p => checkbox(p.name || '(No Name Yet)', t.credentials.includes(p.id), on => api.update(st => {
       const cr = st.conv.temp.credentials;
       st.conv.temp.credentials = on ? [...new Set([...cr, p.id])] : cr.filter(x => x !== p.id);
     }), { k: `cred-${p.id}` }))),
@@ -96,20 +96,20 @@ function credentials(state, api) {
   return [
     say(`The credentials committee reports ${seated.length} delegate${seated.length === 1 ? '' : 's'} seated: each a registered South Carolina voter and a party member. Is there any appeal?`),
     note('Tick both boxes for each person who may vote. Anyone not yet a member can join now: they become a delegate once they have joined. Collect their paper Membership Pledge.'),
-    h('div', { class: 'row' }, linkButton('Join the SCLP ↗', LINKS.join, 'small'), linkButton('Check voter registration ↗', LINKS.register, 'small')),
+    h('div', { class: 'row' }, linkButton('Join The SCLP ↗', LINKS.join, 'small'), linkButton('Check Voter Registration ↗', LINKS.register, 'small')),
     state.attendees.length ? null : note('No one has signed in yet. Go back to step 2.'),
     state.attendees.map(a => h('div', { class: 'card' },
-      h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, a.name || '(no name yet)'),
-        isDelegate(a) ? badge('ok', 'Delegate') : badge('plain', 'Not voting')),
+      h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, a.name || '(No Name Yet)'),
+        isDelegate(a) ? badge('ok', 'Delegate') : badge('plain', 'Not Voting')),
       h('div', { class: 'row' },
-        checkbox('Registered SC voter', a.registered, v => setA(a.id, x => { x.registered = v; }), { k: `${a.id}-regd` }),
-        checkbox('Party member', a.member, v => setA(a.id, x => { x.member = v; }), { k: `${a.id}-mem` }),
-        checkbox('Joined tonight', a.joinedTonight, v => setA(a.id, x => { x.joinedTonight = v; }), { k: `${a.id}-joined` })),
+        checkbox('Registered SC Voter', a.registered, v => setA(a.id, x => { x.registered = v; }), { k: `${a.id}-regd` }),
+        checkbox('Party Member', a.member, v => setA(a.id, x => { x.member = v; }), { k: `${a.id}-mem` }),
+        checkbox('Joined Tonight', a.joinedTonight, v => setA(a.id, x => { x.joinedTonight = v; }), { k: `${a.id}-joined` })),
       a.joinedTonight ? h('small', { class: 'hint', text: 'Keep their paper Membership Pledge for the State Secretary.' }) : null)),
     h('div', { class: 'grid' },
-      field('Report adopted at', c.credentialsAdoptedAt, v => api.update(st => { st.conv.credentialsAdoptedAt = v; }), { type: 'time', k: 'credAt' }),
-      field('Appeals or notes (optional)', c.credentialsNote, v => api.update(st => { st.conv.credentialsNote = v; }), { k: 'credNote', wide: true })),
-    h('div', { class: 'row' }, button(`Adopt the report: ${seated.length} delegates`, () => api.update(st => { st.conv.credentialsAdoptedAt = nowHHMM(); }), 'primary', { disabled: !seated.length })),
+      field('Report Adopted At', c.credentialsAdoptedAt, v => api.update(st => { st.conv.credentialsAdoptedAt = v; }), { type: 'time', k: 'credAt' }),
+      field('Appeals Or Notes (Optional)', c.credentialsNote, v => api.update(st => { st.conv.credentialsNote = v; }), { k: 'credNote', wide: true })),
+    h('div', { class: 'row' }, button(`Adopt The Report: ${seated.length} Delegates`, () => api.update(st => { st.conv.credentialsAdoptedAt = nowHHMM(); }), 'primary', { disabled: !seated.length })),
   ];
 }
 
@@ -118,13 +118,13 @@ function permanentOfficers(state, api) {
   return [
     say('The delegates will now elect a permanent convention president, secretary and treasurer. They may be the same people as the temporary officers.'),
     note('Rule 5.3(d) requires all three.'),
-    h('div', { class: 'row' }, button('Keep the temporary president and secretary', () => api.update(st => {
+    h('div', { class: 'row' }, button('Keep The Temporary President & Secretary', () => api.update(st => {
       st.conv.permanent.president = st.conv.temp.president; st.conv.permanent.secretary = st.conv.temp.secretary;
     }), 'small', { disabled: !(t.president && t.secretary) })),
     h('div', { class: 'grid' },
-      personSelect('Convention president', p.president, dels, v => api.update(st => { st.conv.permanent.president = v; }), { k: 'ppres' }),
-      personSelect('Convention secretary', p.secretary, dels, v => api.update(st => { st.conv.permanent.secretary = v; }), { k: 'psec' }),
-      personSelect('Convention treasurer', p.treasurer, dels, v => api.update(st => { st.conv.permanent.treasurer = v; }), { k: 'ptreas' })),
+      personSelect('Convention President', p.president, dels, v => api.update(st => { st.conv.permanent.president = v; }), { k: 'ppres' }),
+      personSelect('Convention Secretary', p.secretary, dels, v => api.update(st => { st.conv.permanent.secretary = v; }), { k: 'psec' }),
+      personSelect('Convention Treasurer', p.treasurer, dels, v => api.update(st => { st.conv.permanent.treasurer = v; }), { k: 'ptreas' })),
   ];
 }
 
@@ -162,17 +162,17 @@ function officeCard(state, api, key, title, locked) {
       o.ballots.length === 1 ? button('✕', () => removeNominee(id), 'small', { 'aria-label': `Withdraw ${nameOf(state, id)}` }) : null)) : null,
     o.ballots.length <= 1 ? h('div', { class: 'row' },
       h('select', { k: `${key}-add`, 'aria-label': `Nominate for ${title}`, onchange: e => e.target.value && add(e.target.value) },
-        h('option', { value: '', text: '+ Add a nominee' }),
+        h('option', { value: '', text: '+ Add A Nominee' }),
         available.map(d => h('option', { value: d.id, text: d.name })))) : null,
     r ? h('div', { class: 'result' },
       r.winner ? [badge('ok', 'Elected'), ' ', `${nameOf(state, r.winner)} — ${r.cast ? `${ballot[r.winner]} of ${r.cast} votes cast (majority is ${r.needed})` : 'by acclamation (only nominee)'}`]
-        : r.cast ? [badge('warn', 'No majority'), ' ', `Highest is ${Math.max(...Object.values(ballot))} of ${r.cast} (majority is ${r.needed}). Take another ballot.`]
+        : r.cast ? [badge('warn', 'No Majority'), ' ', `Highest is ${Math.max(...Object.values(ballot))} of ${r.cast} (majority is ${r.needed}). Take another ballot.`]
           : h('span', { class: 'muted', text: 'Enter each nominee’s votes. A lone nominee with no votes entered is elected by acclamation.' })) : null,
-    r && !r.winner && r.cast ? h('div', { class: 'row', style: 'margin-top:10px' }, button('Take another ballot', () => api.update(st => {
+    r && !r.winner && r.cast ? h('div', { class: 'row', style: 'margin-top:10px' }, button('Take Another Ballot', () => api.update(st => {
       const of = st.conv.offices[key];
       of.ballots.push(Object.fromEntries(of.nominees.map(id => [id, 0])));
     }))) : null,
-    o.ballots.length > 1 ? h('div', { class: 'row', style: 'margin-top:10px' }, button('Undo last ballot', () => api.update(st => { st.conv.offices[key].ballots.pop(); }), 'small')) : null);
+    o.ballots.length > 1 ? h('div', { class: 'row', style: 'margin-top:10px' }, button('Undo Last Ballot', () => api.update(st => { st.conv.offices[key].ballots.pop(); }), 'small')) : null);
 }
 
 function countyOfficers(state, api) {
@@ -198,7 +198,7 @@ function committeeMembers(state, api) {
     say('The convention may now elect additional voting members of the County Committee. Any delegate may serve.'),
     note('Optional. The county officers are already members. These names go on the County Committee Members form.'),
     h('div', { class: 'row' },
-      button('Add all delegates', () => api.update(st => { st.conv.additionalMembers = pool.map(d => d.id); }), 'small', { disabled: !pool.length }),
+      button('Add All Delegates', () => api.update(st => { st.conv.additionalMembers = pool.map(d => d.id); }), 'small', { disabled: !pool.length }),
       button('Clear', () => api.update(st => { st.conv.additionalMembers = []; }), 'small', { disabled: !m.length })),
     h('div', { class: 'grid' }, pool.map(d => checkbox(d.name, m.includes(d.id), on => api.update(st => {
       const cur = st.conv.additionalMembers;
@@ -225,11 +225,11 @@ function stateDelegates(state, api) {
     note('Plurality: the most votes win, in order (Rule 2(f)). When there are no more nominees than seats, one vote elects. Nominees below the cut-off become alternates, in vote order.'),
     seats ? null : note('Choose the county on the Before tab to see the allotment.'),
     h('div', { class: 'row' },
-      button('Nominate every delegate', () => api.update(st => {
+      button('Nominate Every Delegate', () => api.update(st => {
         for (const p of dels) if (!st.conv.delegates.nominees.includes(p.id)) { st.conv.delegates.nominees.push(p.id); st.conv.delegates.votes[p.id] ??= 0; }
       }), 'small'),
       h('select', { k: 'dg-add', 'aria-label': 'Nominate a delegate', onchange: e => { const id = e.target.value; if (id) api.update(st => { st.conv.delegates.nominees.push(id); st.conv.delegates.votes[id] ??= 0; }); } },
-        h('option', { value: '', text: '+ Add a nominee' }),
+        h('option', { value: '', text: '+ Add A Nominee' }),
         dels.filter(p => !d.nominees.includes(p.id)).map(p => h('option', { value: p.id, text: p.name })))),
     h('div', { class: 'card' }, nominees.length ? nominees.map(id => h('div', { class: 'vote' },
       h('span', { class: 'nm', text: nameOf(state, id) }), status(id),
@@ -239,7 +239,7 @@ function stateDelegates(state, api) {
     h('div', { class: 'result' },
       `${t.elected.length} of ${seats} seats filled`,
       t.alternates.length ? `, ${t.alternates.length} alternate${t.alternates.length === 1 ? '' : 's'}` : '', '.'),
-    t.tied.length ? h('p', {}, badge('warn', 'Tie at the cut-off'), ' ',
+    t.tied.length ? h('p', {}, badge('warn', 'Tie At The Cut-Off'), ' ',
       `${t.tied.map(id => nameOf(state, id)).join(', ')} are tied for the last ${t.tiedSeats} seat${t.tiedSeats === 1 ? '' : 's'}. Hold a vote among them, then add those votes to their totals.`) : null,
   ];
 }
@@ -248,7 +248,7 @@ function platform(state, api) {
   return [
     say('The convention may adopt a local platform and rules, provided they do not conflict with the SCLP or national Libertarian Party platform and rules. Is there a motion?'),
     note('Optional. Record anything adopted, or leave blank.'),
-    field('What was adopted (optional)', state.conv.platformNote, v => api.update(st => { st.conv.platformNote = v; }), { k: 'platform', multiline: true, wide: true }),
+    field('What Was Adopted (Optional)', state.conv.platformNote, v => api.update(st => { st.conv.platformNote = v; }), { k: 'platform', multiline: true, wide: true }),
   ];
 }
 
@@ -259,11 +259,11 @@ function recess(state, api) {
     h('p', {}, h('b', {}, 'Recess, never adjourn. '), 'Under South Carolina law a recessed convention can be called back to nominate candidates for local office, and its nominees are harder to challenge (Rule 5.3(j)).'),
     c.recessedAt
       ? h('p', {}, badge('ok', 'Recessed'), ` at ${prettyTime(c.recessedAt)}`)
-      : h('div', { class: 'row' }, button('Recess the convention', () => api.update(st => { st.conv.recessedAt = nowHHMM(); }), 'primary')),
+      : h('div', { class: 'row' }, button('Recess The Convention', () => api.update(st => { st.conv.recessedAt = nowHHMM(); }), 'primary')),
     c.recessedAt ? h('div', { class: 'card' },
       h('b', {}, 'Save a backup file now.'),
       h('p', { class: 'muted', text: 'It keeps tonight’s record safe if this device is lost or its browser is cleared.' }),
-      button('Download backup file', () => download(backupName(state), exportJson(state)), 'small')) : null,
+      button('Download Backup File', () => download(backupName(state), exportJson(state)), 'small')) : null,
   ];
 }
 
@@ -275,24 +275,24 @@ function committeeMeeting(state, api) {
     note(`${chair ? nameOf(state, chair) : 'The County Chair'} presides. The county officers, the State Committeeman and the additional members vote; the Chair votes only to break a tie (Rule 5.4(a)).`),
     h('div', { class: 'grid' },
       personSelect('County Secretary', cm.secretary, members, v => api.update(st => { st.committee.secretary = v; }), { k: 'csec' }),
-      personSelect('County Treasurer (optional)', cm.treasurer, members, v => api.update(st => { st.committee.treasurer = v; }), { k: 'ctreas', none: 'None — funds held by the State Treasurer' }),
-      field('Regular meetings', cm.schedule, v => api.update(st => { st.committee.schedule = v; }), { k: 'csched', wide: true, placeholder: 'e.g. Second Tuesday of each month, 7:00 PM, county library' })),
+      personSelect('County Treasurer (Optional)', cm.treasurer, members, v => api.update(st => { st.committee.treasurer = v; }), { k: 'ctreas', none: 'None — Funds Held By The State Treasurer' }),
+      field('Regular Meetings', cm.schedule, v => api.update(st => { st.committee.schedule = v; }), { k: 'csched', wide: true, placeholder: 'e.g. Second Tuesday of each month, 7:00 PM, county library' })),
     note('A County Treasurer needs State Committee approval (Rule 5.4(d)). Most new counties leave this as None.'),
   ];
 }
 
 const STEPS = [
-  { title: 'Call to order', cite: 'Rule 5.3(a) · SC Code 7-9-80', body: callToOrder, done: s => Boolean(s.conv.calledToOrderAt) },
-  { title: 'Sign-in', cite: 'Rule 5.2(d)', body: signIn, done: s => s.attendees.length > 0, count: s => s.attendees.length },
-  { title: 'Temporary officers', cite: 'Rule 5.3(b) · SC Code 7-9-80', body: tempOfficers, done: s => Boolean(s.conv.temp.president && s.conv.temp.secretary) },
+  { title: 'Call To Order', cite: 'Rule 5.3(a) · SC Code 7-9-80', body: callToOrder, done: s => Boolean(s.conv.calledToOrderAt) },
+  { title: 'Sign-In', cite: 'Rule 5.2(d)', body: signIn, done: s => s.attendees.length > 0, count: s => s.attendees.length },
+  { title: 'Temporary Officers', cite: 'Rule 5.3(b) · SC Code 7-9-80', body: tempOfficers, done: s => Boolean(s.conv.temp.president && s.conv.temp.secretary) },
   { title: 'Credentials', cite: 'Rule 5.3(c)', body: credentials, done: s => Boolean(s.conv.credentialsAdoptedAt), count: s => delegatesOf(s).length },
-  { title: 'Permanent officers', cite: 'Rule 5.3(d)', body: permanentOfficers, done: s => Boolean(s.conv.permanent.president && s.conv.permanent.secretary && s.conv.permanent.treasurer) },
-  { title: 'County officers', cite: 'Rule 5.3(e) · SC Code 7-9-80', body: countyOfficers, done: s => OFFICES.every(o => winnerOf(s.conv.offices[o.key])) },
-  { title: 'Committee members', cite: 'Rule 5.3(f)', body: committeeMembers, done: s => s.step > 7, count: s => s.conv.additionalMembers.length || null },
-  { title: 'State delegates', cite: 'Rule 5.3(h) · Rule 7.1(b)', body: stateDelegates, done: s => { const t = tallyDelegates(s.conv.delegates.votes, countyByName(s.setup.county)?.allotment ?? 0); return t.elected.length > 0 && !t.tied.length; }, count: s => countyByName(s.setup.county)?.allotment ?? null },
-  { title: 'Platform & rules', cite: 'Rule 2(k)', body: platform, done: s => s.step > 9 },
+  { title: 'Permanent Officers', cite: 'Rule 5.3(d)', body: permanentOfficers, done: s => Boolean(s.conv.permanent.president && s.conv.permanent.secretary && s.conv.permanent.treasurer) },
+  { title: 'County Officers', cite: 'Rule 5.3(e) · SC Code 7-9-80', body: countyOfficers, done: s => OFFICES.every(o => winnerOf(s.conv.offices[o.key])) },
+  { title: 'Committee Members', cite: 'Rule 5.3(f)', body: committeeMembers, done: s => s.step > 7, count: s => s.conv.additionalMembers.length || null },
+  { title: 'State Delegates', cite: 'Rule 5.3(h) · Rule 7.1(b)', body: stateDelegates, done: s => { const t = tallyDelegates(s.conv.delegates.votes, countyByName(s.setup.county)?.allotment ?? 0); return t.elected.length > 0 && !t.tied.length; }, count: s => countyByName(s.setup.county)?.allotment ?? null },
+  { title: 'Platform & Rules', cite: 'Rule 2(k)', body: platform, done: s => s.step > 9 },
   { title: 'Recess', cite: 'Rule 5.3(j)', body: recess, done: s => Boolean(s.conv.recessedAt) },
-  { title: 'Committee meeting', cite: 'Rule 5.1(f) · Rule 5.4', body: committeeMeeting, done: s => Boolean(s.committee.secretary && s.committee.schedule) },
+  { title: 'Committee Meeting', cite: 'Rule 5.1(f) · Rule 5.4', body: committeeMeeting, done: s => Boolean(s.committee.secretary && s.committee.schedule) },
 ];
 
 export const STEP_COUNT = STEPS.length;
@@ -304,7 +304,7 @@ export function render(root, state, api) {
 
   const rail = h('aside', { class: 'rail' + (railOpen ? ' open' : '') },
     h('button', { type: 'button', class: 'railbar', 'aria-expanded': String(railOpen), onclick: () => { railOpen = !railOpen; api.update(() => {}); } },
-      h('span', {}, `Step ${n} of ${STEPS.length} · ${step.title}`), h('span', { text: railOpen ? '▲' : 'All steps ▼' })),
+      h('span', {}, `Step ${n} Of ${STEPS.length} · ${step.title}`), h('span', { text: railOpen ? '▲' : 'All Steps ▼' })),
     h('ol', {}, STEPS.map((s, i) => {
       const k = i + 1, cnt = s.count?.(state);
       return h('li', { class: k === n ? 'now' : s.done(state) ? 'done' : '' },
@@ -314,17 +314,17 @@ export function render(root, state, api) {
 
   const paras = buildMinutes(state);
   const minutes = h('details', { class: 'minutes', open: minutesOpen, ontoggle: e => { minutesOpen = e.target.open; } },
-    h('summary', {}, `Minutes so far (${paras.length})`),
+    h('summary', {}, `Minutes So Far (${paras.length})`),
     h('div', { class: 'minutes-text' }, paras.length ? paras.map(p => h('p', { text: p })) : h('p', { text: 'Nothing recorded yet.' })));
 
   const last = n === STEPS.length;
   const main = h('main', { class: 'step' },
-    h('div', { class: 'kicker', text: `Step ${n} of ${STEPS.length} · ${step.cite}` }),
+    h('div', { class: 'kicker', text: `Step ${n} Of ${STEPS.length} · ${step.cite}` }),
     h('h1', { text: step.title }),
     step.body(state, api),
     h('div', { class: 'actions' },
       n > 1 ? button('◀ Back', () => goStep(n - 1)) : h('span'),
-      last ? button('Go to paperwork ▶', () => api.go('after'), 'primary') : button('Next ▶', () => goStep(n + 1), 'primary')),
+      last ? button('Go To Paperwork ▶', () => api.go('after'), 'primary') : button('Next ▶', () => goStep(n + 1), 'primary')),
     minutes);
 
   root.append(h('div', { class: 'wrap' }, rail, main));

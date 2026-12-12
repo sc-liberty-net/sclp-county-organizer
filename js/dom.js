@@ -57,8 +57,8 @@ export function personSelect(label, value, people, onChange, opts = {}) {
   return h('div', { class: 'field' },
     h('label', { for: id, text: label }),
     h('select', { id, k: opts.k, onchange: e => onChange(e.target.value || null) },
-      h('option', { value: '', text: opts.none || '— choose —' }),
-      people.map(p => h('option', { value: p.id, text: p.name || '(no name yet)', selected: p.id === value }))));
+      h('option', { value: '', text: opts.none || '— Choose —' }),
+      people.map(p => h('option', { value: p.id, text: p.name || '(No Name Yet)', selected: p.id === value }))));
 }
 
 export function badge(kind, text) {

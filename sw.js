@@ -1,6 +1,6 @@
 // Keeps the organizer working with no Wi-Fi once it has been opened.
 // Bump CACHE on every release so devices pick up the new files.
-const CACHE = 'sclp-organizer-v4';
+const CACHE = 'sclp-organizer-v5';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css', 'css/print.css',

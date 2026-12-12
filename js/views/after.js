@@ -62,7 +62,7 @@ function listForm(state, ids, rowPrefix, emailLabel, formTitle) {
   if (!chunks.length) return [h('p', { class: 'muted', text: 'No one to list yet.' })];
   const head = [['Date', formDate(state.setup.date)], ['County', state.setup.county]];
   return chunks.map((chunk, i) => copyPanel(
-    chunks.length > 1 ? `${formTitle}: submission ${i + 1} of ${chunks.length}` : formTitle,
+    chunks.length > 1 ? `${formTitle}: Submission ${i + 1} Of ${chunks.length}` : formTitle,
     [...head, ['Pages In All', chunks.length], ['Total Listed', ids.length],
       ...chunk.flatMap((id, j) => personRows(state, `${rowPrefix} ${j + 1}`, id, emailLabel))]));
 }
@@ -74,10 +74,10 @@ function signer(state, kind) {
   const p = state.conv.permanent;
   if (kind === 'delegates') {
     const sec = state.committee.secretary;
-    return h('p', {}, h('b', {}, 'Who signs: '), sec ? `${nameOf(state, sec)} (Title: County Secretary).` : 'the County Secretary (appointed at the committee meeting).', ' (Rule 5.3(h)(i))');
+    return h('p', {}, h('b', {}, 'Who Signs: '), sec ? `${nameOf(state, sec)} (Title: County Secretary).` : 'the County Secretary (appointed at the committee meeting).', ' (Rule 5.3(h)(i))');
   }
   const who = [p.secretary && `${nameOf(state, p.secretary)} (Title: Convention Secretary)`, p.president && `${nameOf(state, p.president)} (Title: Convention President)`].filter(Boolean);
-  return h('p', {}, h('b', {}, 'Who signs: '), who.length ? `${who.join(' or ')}.` : 'the convention secretary or president.', ' (Rule 5.3(i))');
+  return h('p', {}, h('b', {}, 'Who Signs: '), who.length ? `${who.join(' or ')}.` : 'the convention secretary or president.', ' (Rule 5.3(i))');
 }
 
 export function render(root, state, api) {
@@ -98,36 +98,36 @@ export function render(root, state, api) {
   const missing = OFFICES.filter(o => !winnerOf(state.conv.offices[o.key])).map(o => o.title);
 
   const forms = h('section', { class: 'panel' },
-    h('div', { class: 'kicker', text: 'After the convention' }),
+    h('div', { class: 'kicker', text: 'After The Convention' }),
     h('h1', { text: 'Paperwork' }),
     due?.date ? h('p', { class: 'lead' }, due.status === 'missed' ? badge('warn', 'Overdue') : badge('ok', 'Due'), ` Send the forms to the state chair and secretary by ${prettyDate(due.date)} (${due.rule}).`) : null,
     h('p', { class: 'muted', text: 'Open each form, then copy each value into the box with the same name. The forms check that Date and County are filled in.' }),
 
     h('h2', { text: '1 · County Convention Officer Elections' }),
-    h('div', { class: 'row' }, linkButton('Open the Officer Elections form ↗', LINKS.officerForm, 'primary')),
+    h('div', { class: 'row' }, linkButton('Open The Officer Elections Form ↗', LINKS.officerForm, 'primary')),
     signer(state, 'officers'),
-    missing.length ? h('p', {}, badge('warn', 'Not elected yet'), ` ${missing.join(', ')}`) : null,
+    missing.length ? h('p', {}, badge('warn', 'Not Elected Yet'), ` ${missing.join(', ')}`) : null,
     !winnerOf(state.conv.offices.stateCommittee) && winnerOf(state.conv.offices.chair) ? h('p', { class: 'muted', text: 'No State Committeeman was elected, so the County Chair serves (Rule 5.3(g)).' }) : null,
     copyPanel('Officer Elections', officerRows),
     h('p', { class: 'muted', text: 'Treasurer stays blank unless the State Committee has approved a county treasurer (Rule 5.4(d)). Secretary is the county secretary the committee appointed.' }),
 
     h('h2', { text: '2 · State Convention Delegates' }),
-    h('div', { class: 'row' }, linkButton('Open the Delegates form ↗', LINKS.delegatesForm, 'primary')),
+    h('div', { class: 'row' }, linkButton('Open The Delegates Form ↗', LINKS.delegatesForm, 'primary')),
     signer(state, 'delegates'),
-    tally.tied.length ? h('p', {}, badge('warn', 'Tie unresolved'), ' Settle the tie on the Convention tab first.') : null,
+    tally.tied.length ? h('p', {}, badge('warn', 'Tie Unresolved'), ' Settle the tie on the Convention tab first.') : null,
     pages(tally.elected).length > 1 ? h('p', { text: `The form holds 10 people, so send it ${pages(tally.elected).length} times, once per panel below. Each submission says the same Pages In All and Total Listed.` }) : null,
-    listForm(state, tally.elected, 'Delegate', 'e-mail address', 'Delegates'),
+    listForm(state, tally.elected, 'Delegate', 'E-Mail Address', 'Delegates'),
     tally.alternates.length ? h('p', { class: 'muted' }, 'Alternates (not on the form; they are in the minutes): ', tally.alternates.map((id, i) => `${i + 1}. ${nameOf(state, id)}`).join(', '), '.') : null,
 
     h('h2', { text: '3 · County Committee Members' }),
-    h('div', { class: 'row' }, linkButton('Open the Committee Members form ↗', LINKS.committeeForm, 'primary')),
+    h('div', { class: 'row' }, linkButton('Open The Committee Members Form ↗', LINKS.committeeForm, 'primary')),
     signer(state, 'members'),
     h('p', { class: 'muted', text: 'List only the additional members, not the officers already on form 1.' }),
-    listForm(state, state.conv.additionalMembers, 'Committee Member', 'e-mail Address', 'Committee Members'));
+    listForm(state, state.conv.additionalMembers, 'Committee Member', 'E-Mail Address', 'Committee Members'));
 
   const filing = h('section', { class: 'panel' },
-    h('h2', { text: 'File and send' }),
-    h('ul', { class: 'list' },
+    h('h2', { text: 'File & Send' }),
+    h('ul', { class: 'list', 'data-titlecase': 'off' },
       h('li', {}, done('print', 'Print 3 copies of the signed Officer Elections PDF that Acrobat emails back (2 if you will email the State Secretary).')),
       h('li', {}, done('clerk', h('span', {}, 'Take them to the county Clerk of Court to date-stamp each copy; the clerk keeps one. ', h('span', { class: 'muted', text: 'If the clerk is unsure: “This is our party’s county convention report under SC Code 7-9-100. Please stamp it and keep a copy.”' })))),
       h('li', {}, done('send', h('span', {}, 'Send the stamped copy, the new members’ Membership Pledges, the Delegates form and the minutes to ', h('a', { href: `mailto:${LINKS.secretaryEmail}` }, LINKS.secretaryEmail), '. Photos are fine.'))),
@@ -144,7 +144,7 @@ export function render(root, state, api) {
     h('div', { class: 'row', style: 'margin-top:12px' },
       button('Print', () => window.print()),
       button('Download .txt', () => download(`minutes-${(s.county || 'county').toLowerCase()}-${s.date || 'convention'}.txt`, text, 'text/plain')),
-      state.minutesOverride !== null ? button('Reset to generated', () => { if (confirm('Throw away your edits and rebuild the minutes from the record?')) api.update(st => { st.minutesOverride = null; }); }) : null));
+      state.minutesOverride !== null ? button('Reset To Generated', () => { if (confirm('Throw away your edits and rebuild the minutes from the record?')) api.update(st => { st.minutesOverride = null; }); }) : null));
 
   const fileInput = h('input', { type: 'file', accept: '.json,application/json', class: 'visually-hidden', 'aria-label': 'Backup file', onchange: async e => {
     const f = e.target.files?.[0];
@@ -161,9 +161,9 @@ export function render(root, state, api) {
     h('h2', { text: 'Backup' }),
     h('p', { class: 'muted', text: 'Everything is saved on this device only. A backup file lets you move it to another device or keep it safe.' }),
     h('div', { class: 'row' },
-      button('Download backup file', () => download(backupName(state), exportJson(state))),
-      button('Restore from backup', () => fileInput.click()), fileInput,
-      button('Start a new convention', () => {
+      button('Download Backup File', () => download(backupName(state), exportJson(state))),
+      button('Restore From Backup', () => fileInput.click()), fileInput,
+      button('Start A New Convention', () => {
         if (!confirm('Start over? This clears everything on this device.')) return;
         if (!confirm('Really clear it? Download a backup first if you might need it.')) return;
         reset(localStorage);
