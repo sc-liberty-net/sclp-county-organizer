@@ -64,7 +64,7 @@ function renderHeader() {
   const head = document.getElementById('event');
   head.replaceChildren(
     s.kind === 'reorg' ? 'Reorganizing Convention' : 'Organizing Convention',
-    h('b', {}, s.county ? `${s.county} County${s.date ? ' · ' + prettyDate(s.date) : ''}` : 'South Carolina Libertarian Party'));
+    s.county ? h('b', {}, `${s.county} County${s.date ? ' · ' + prettyDate(s.date) : ''}`) : '');
   const nav = document.getElementById('tabs');
   nav.replaceChildren(...TABS.map(([key, label]) => h('button', {
     type: 'button', class: state.tab === key ? 'on' : '', 'aria-current': state.tab === key ? 'page' : null,
